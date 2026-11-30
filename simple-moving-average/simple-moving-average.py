@@ -1,9 +1,10 @@
-def simple_moving_average(values, window_size):
+def simple_moving_average(values: list, window_size: int) -> list:
     """
-    Compute the simple moving average of the given values.
+    Returns the mean of every complete sliding window.
     """
+    # Write code here
     n = len(values)
-    res = [0 for i in range(n - window_size + 1)]
+    res = [0] * (n - window_size + 1)
     for i in range(n - window_size + 1):
         temp = 0
         for j in range(i, i + window_size):
