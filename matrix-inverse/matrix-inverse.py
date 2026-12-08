@@ -1,8 +1,8 @@
 import numpy as np
 
-def matrix_inverse(A):
+def matrix_inverse(A: list) -> np.ndarray | None:
     """
-    Returns: A_inv of shape (n, n) such that A @ A_inv ≈ I
+    Returns the inverse as a NumPy array, or None.
     """
     # Write code here
     A = np.array(A)
