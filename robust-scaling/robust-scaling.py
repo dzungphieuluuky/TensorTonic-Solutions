@@ -1,17 +1,19 @@
-import numpy as np
-
-def get_median(sorted_vals):
-    n = len(sorted_vals)
-    if n % 2 == 1:
-        return sorted_vals[n // 2]
-    else:
-        return (sorted_vals[n // 2 - 1] + sorted_vals[n // 2]) / 2
-
-def robust_scaling(values):
+def robust_scaling(values: list) -> list:
+    """
+    Returns values centered by the median and scaled by the interquartile range.
+    """
+    # Write code here
+    def get_median(sorted_vals):
+        n = len(sorted_vals)
+        if n % 2 == 1:
+            return sorted_vals[n // 2]
+        else:
+            return (sorted_vals[n // 2 - 1] + sorted_vals[n // 2]) / 2
+    
     values = np.asarray(values)
     if values.size == 0:
         return []
-
+    
     # Special case: single value
     if values.size == 1:
         return [0.0]
