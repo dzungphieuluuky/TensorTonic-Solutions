@@ -1,11 +1,12 @@
 import numpy as np
 
-def huber_loss(y_true, y_pred, delta=1.0):
+def huber_loss(y_true: list, y_pred: list, delta: float = 1.0) -> float:
     """
-    Compute Huber Loss for regression.
+    Returns the loss as a float.
     """
+    # Write code here
     y_true = np.asarray(y_true)
     y_pred = np.asarray(y_pred)
-    e = y_true - y_pred
-    e = np.where(abs(e) <= delta, e**2/2, delta*(abs(e) - delta/2))
-    return np.mean(e)
+    error = y_true - y_pred
+    total_erorr = np.where(np.abs(error) <= delta, error**2 / 2, delta*(np.abs(error) - delta/2))
+    return np.mean(total_erorr)
